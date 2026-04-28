@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSPJO | Site officiel streetwear</title>
+<meta name="description" content="Site officiel DSPJO, marque streetwear congolaise. Collections, boutique, personnalisation, accessoires et commande WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23090909'/%3E%3Cpath d='M23 66c0-22 14-37 36-37h17c15 0 25 9 25 23 0 13-10 22-26 22H52v20H35V51h39c6 0 10-3 10-9 0-6-4-9-10-9H59c-13 0-20 8-20 21v40H23V66z' fill='%23f4efe7'/%3E%3Cpath d='M51 64h27c18 0 30-11 30-28h-17c0 8-5 13-14 13H51v15z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<style>
+:root{
+--bg:#080808;
+--panel:#111111;
+--panel2:#181818;
+--text:#f8f4ec;
+--muted:#b9b2a6;
+--line:rgba(248,244,236,.12);
+--soft:rgba(248,244,236,.08);
+--accent:#ff7a1a;
+--accent2:#3d7bff;
+--cream:#f4efe7;
+--success:#57d68d;
+--danger:#ff5f5f;
+--shadow:0 22px 70px rgba(0,0,0,.38);
+--radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+background:radial-gradient(circle at 18% 8%,rgba(255,122,26,.16),transparent 28%),radial-gradient(circle at 84% 0%,rgba(61,123,255,.18),transparent 24%),var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+body.light{
+--bg:#f4efe7;
+--panel:#ffffff;
+--panel2:#f7f1e8;
+--text:#0d0d0d;
+--muted:#665f55;
+--line:rgba(0,0,0,.12);
+--soft:rgba(0,0,0,.06);
+--shadow:0 22px 55px rgba(16,16,16,.12);
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer}
+img{max-width:100%;display:block}
+.app{
+min-height:100vh;
+}
+.topbar{
+height:78px;
+position:sticky;
+top:0;
+z-index:1000;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 5vw;
+border-bottom:1px solid var(--line);
+background:rgba(8,8,8,.78);
+backdrop-filter:blur(18px);
+}
+body.light .topbar{background:rgba(244,239,231,.84)}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:900;
+letter-spacing:.08em;
+}
+.logo{
+width:44px;
+height:44px;
+border-radius:15px;
+display:grid;
+place-items:center;
+background:linear-gradient(135deg,var(--cream),#fff);
+color:#080808;
+box-shadow:0 10px 35px rgba(255,122,26,.25);
+font-weight:950;
+letter-spacing:-.14em;
+padding-right:3px;
+}
+.nav{
+display:flex;
+align-items:center;
+gap:4px;
+}
+.nav button,.mobile-panel button{
+background:transparent;
+color:var(--muted);
+padding:11px 13px;
+border-radius:999px;
+transition:.25s ease;
+}
+.nav button:hover,.nav button.active,.mobile-panel button.active{
+color:var(--text);
+background:var(--soft);
+}
+.actions{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.icon-btn,.cart-btn,.back-btn{
+height:44px;
+min-width:44px;
+border-radius:999px;
+background:var(--soft);
+color:var(--text);
+display:grid;
+place-items:center;
+border:1px solid var(--line);
+transition:.25s ease;
+}
+.icon-btn:hover,.cart-btn:hover,.back-btn:hover{transform:translateY(-2px);background:rgba(255,122,26,.16)}
+.cart-btn{
+padding:0 14px;
+display:flex;
+gap:8px;
+}
+.cart-count{
+min-width:22px;
+height:22px;
+border-radius:999px;
+display:grid;
+place-items:center;
+background:var(--accent);
+color:#111;
+font-weight:900;
+font-size:12px;
+}
+.hamburger{display:none}
+.mobile-panel{
+position:fixed;
+inset:78px 16px auto 16px;
+z-index:1200;
+padding:16px;
+border:1px solid var(--line);
+border-radius:24px;
+background:var(--panel);
+box-shadow:var(--shadow);
+display:none;
+grid-template-columns:1fr 1fr;
+gap:8px;
+}
+.mobile-panel.open{display:grid}
+.page{
+display:none;
+min-height:calc(100vh - 78px);
+padding:42px 5vw 70px;
+animation:pageIn .35s ease both;
+}
+.page.active{display:block}
+@keyframes pageIn{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+.container{max-width:1240px;margin:0 auto}
+.hero{
+display:grid;
+grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);
+gap:28px;
+align-items:stretch;
+}
+.hero-copy{
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:clamp(28px,5vw,70px);
+background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+box-shadow:var(--shadow);
+position:relative;
+overflow:hidden;
+}
+.hero-copy:before{
+content:"";
+position:absolute;
+width:260px;
+height:260px;
+right:-90px;
+top:-90px;
+background:radial-gradient(circle,rgba(255,122,26,.35),transparent 68%);
+}
+.eyebrow{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 12px;
+border:1px solid var(--line);
+border-radius:999px;
+color:var(--muted);
+background:var(--soft);
+font-weight:700;
+font-size:13px;
+}
+.eyebrow:before{
+content:"";
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--accent);
+box-shadow:0 0 0 7px rgba(255,122,26,.13);
+}
+h1,h2,h3,p{margin-top:0}
+.hero h1{
+font-size:clamp(44px,8vw,108px);
+line-height:.86;
+letter-spacing:-.08em;
+margin:26px 0 24px;
+text-transform:uppercase;
+}
+.gradient-text{
+background:linear-gradient(100deg,var(--text),#ddd,var(--accent));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.lead{
+font-size:clamp(17px,2vw,22px);
+line-height:1.6;
+color:var(--muted);
+max-width:720px;
+}
+.cta-row{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:14px 18px;
+border-radius:999px;
+background:var(--text);
+color:var(--bg);
+font-weight:900;
+transition:.25s ease;
+border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,122,26,.18)}
+.btn.secondary{
+background:transparent;
+color:var(--text);
+border-color:var(--line);
+}
+.btn.accent{
+background:linear-gradient(135deg,var(--accent),#ffb155);
+color:#120b05;
+}
+.btn.danger{
+background:rgba(255,95,95,.15);
+color:var(--danger);
+border-color:rgba(255,95,95,.25);
+}
+.btn:disabled{
+opacity:.48;
+cursor:not-allowed;
+transform:none;
+box-shadow:none;
+}
+.hero-visual{
+display:grid;
+grid-template-rows:1fr auto;
+gap:18px;
+}
+.hero-card{
+position:relative;
+min-height:510px;
+border-radius:var(--radius);
+overflow:hidden;
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+background:var(--panel);
+}
+.hero-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:saturate(1.05) contrast(1.03);
+}
+.hero-card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 28%,rgba(0,0,0,.82));
+}
+.hero-card-content{
+position:absolute;
+left:24px;
+right:24px;
+bottom:24px;
+z-index:2;
+}
+.drop-label{
+display:inline-flex;
+padding:7px 10px;
+border-radius:999px;
+background:rgba(255,122,26,.95);
+color:#15100b;
+font-weight:900;
+font-size:12px;
+margin-bottom:12px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.stat{
+padding:18px;
+border:1px solid var(--line);
+border-radius:24px;
+background:var(--soft);
+}
+.stat strong{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}
+.section-head{
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:20px;
+margin:0 0 22px;
+}
+.section-head h2{
+font-size:clamp(32px,5vw,62px);
+line-height:.95;
+letter-spacing:-.055em;
+margin:0;
+}
+.section-head p{
+margin:0;
+color:var(--muted);
+max-width:520px;
+line-height:1.55;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:18px;
+}
+.product-card,.info-card,.look-card,.cart-item,.contact-card,.feature-card{
+border:1px solid var(--line);
+border-radius:26px;
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+box-shadow:0 12px 38px rgba(0,0,0,.16);
+overflow:hidden;
+transition:.25s ease;
+}
+.product-card:hover,.look-card:hover,.feature-card:hover{
+transform:translateY(-6px);
+border-color:rgba(255,122,26,.38);
+}
+.product-media{
+position:relative;
+aspect-ratio:4/5;
+overflow:hidden;
+background:#151515;
+}
+.product-media img,.look-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.35s ease;
+}
+.product-card:hover .product-media img,.look-card:hover img{transform:scale(1.04)}
+.badge{
+position:absolute;
+left:14px;
+top:14px;
+padding:7px 10px;
+border-radius:999px;
+background:rgba(8,8,8,.82);
+color:var(--cream);
+font-size:12px;
+font-weight:900;
+backdrop-filter:blur(10px);
+}
+.product-body{
+padding:16px;
+}
+.product-body h3{
+margin:0 0 7px;
+font-size:17px;
+letter-spacing:-.02em;
+}
+.meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+color:var(--muted);
+font-size:13px;
+margin-bottom:14px;
+}
+.price{
+color:var(--text);
+font-weight:950;
+font-size:19px;
+}
+.card-actions{
+display:grid;
+grid-template-columns:1fr 46px;
+gap:8px;
+}
+.mini-btn{
+height:44px;
+border-radius:16px;
+background:var(--soft);
+color:var(--text);
+border:1px solid var(--line);
+font-weight:850;
+transition:.25s ease;
+}
+.mini-btn:hover{background:rgba(255,122,26,.15)}
+.toolbar{
+display:grid;
+grid-template-columns:1fr auto;
+gap:12px;
+align-items:center;
+margin-bottom:22px;
+}
+.search-box{
+display:flex;
+align-items:center;
+gap:10px;
+height:54px;
+border:1px solid var(--line);
+border-radius:999px;
+padding:0 18px;
+background:var(--panel);
+}
+.search-box input{
+width:100%;
+border:0;
+outline:0;
+background:transparent;
+color:var(--text);
+}
+.filters{
+display:flex;
+gap:8px;
+overflow:auto;
+padding-bottom:2px;
+}
+.filter-btn{
+white-space:nowrap;
+height:44px;
+padding:0 16px;
+border-radius:999px;
+background:var(--soft);
+color:var(--muted);
+border:1px solid var(--line);
+font-weight:800;
+}
+.filter-btn.active{
+color:#130b03;
+background:var(--accent);
+border-color:var(--accent);
+}
+.detail-layout{
+display:grid;
+grid-template-columns:minmax(280px,.95fr) minmax(0,1.05fr);
+gap:26px;
+align-items:start;
+}
+.detail-media{
+position:sticky;
+top:102px;
+border:1px solid var(--line);
+border-radius:var(--radius);
+overflow:hidden;
+background:var(--panel);
+box-shadow:var(--shadow);
+}
+.detail-media img{
+width:100%;
+height:min(70vh,650px);
+object-fit:cover;
+}
+.detail-panel{
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:clamp(22px,4vw,46px);
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+}
+.detail-panel h2{
+font-size:clamp(32px,5vw,64px);
+line-height:.94;
+letter-spacing:-.055em;
+margin:0 0 16px;
+}
+.detail-desc{
+color:var(--muted);
+line-height:1.65;
+font-size:16px;
+}
+.choice-group{
+margin:24px 0;
+}
+.choice-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:10px;
+}
+.choice-top span:first-child{
+font-weight:900;
+}
+.choice-top span:last-child{
+color:var(--muted);
+font-size:13px;
+}
+.options{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+.option{
+height:44px;
+padding:0 15px;
+border-radius:999px;
+background:var(--soft);
+border:1px solid var(--line);
+color:var(--text);
+font-weight:800;
+}
+.option.active{
+background:var(--text);
+color:var(--bg);
+border-color:var(--text);
+}
+.color-option{
+width:46px;
+padding:0;
+position:relative;
+}
+.color-option.active:after{
+content:"";
+position:absolute;
+inset:-5px;
+border-radius:999px;
+border:2px solid var(--accent);
+}
+.stock{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:10px 12px;
+border-radius:999px;
+font-weight:850;
+background:rgba(87,214,141,.12);
+color:var(--success);
+}
+.stock.out{
+background:rgba(255,95,95,.12);
+color:var(--danger);
+}
+.quantity{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.quantity button{
+width:42px;
+height:42px;
+border-radius:14px;
+background:var(--soft);
+color:var(--text);
+border:1px solid var(--line);
+font-size:20px;
+font-weight:900;
+}
+.quantity input{
+width:64px;
+height:42px;
+border:1px solid var(--line);
+border-radius:14px;
+background:var(--panel);
+color:var(--text);
+text-align:center;
+outline:0;
+font-weight:900;
+}
+.sticky-actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:26px;
+}
+.customizer{
+display:grid;
+grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);
+gap:22px;
+}
+.custom-preview{
+border:1px solid var(--line);
+border-radius:var(--radius);
+overflow:hidden;
+background:var(--panel);
+position:relative;
+box-shadow:var(--shadow);
+}
+.custom-preview img{
+height:580px;
+width:100%;
+object-fit:cover;
+}
+.preview-layer{
+position:absolute;
+left:24px;
+right:24px;
+bottom:24px;
+padding:20px;
+border-radius:24px;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(14px);
+}
+.custom-controls{
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:26px;
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+}
+.field{
+display:grid;
+gap:8px;
+margin-bottom:17px;
+}
+.field label{
+font-weight:900;
+font-size:13px;
+color:var(--muted);
+text-transform:uppercase;
+letter-spacing:.08em;
+}
+.field select,.field input,.field textarea{
+width:100%;
+border:1px solid var(--line);
+border-radius:18px;
+background:var(--soft);
+color:var(--text);
+padding:14px 14px;
+outline:0;
+}
+.field textarea{min-height:120px;resize:vertical}
+.summary-box{
+padding:18px;
+border:1px solid var(--line);
+border-radius:22px;
+background:var(--soft);
+margin:22px 0;
+}
+.summary-box div{
+display:flex;
+justify-content:space-between;
+gap:14px;
+padding:8px 0;
+color:var(--muted);
+border-bottom:1px solid var(--line);
+}
+.summary-box div:last-child{border-bottom:0}
+.summary-box strong{color:var(--text)}
+.collection-hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+.collection-card{
+min-height:390px;
+position:relative;
+border-radius:var(--radius);
+overflow:hidden;
+border:1px solid var(--line);
+box-shadow:var(--shadow);
+}
+.collection-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.collection-card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.82));
+}
+.collection-card .content{
+position:absolute;
+z-index:2;
+left:24px;
+right:24px;
+bottom:24px;
+}
+.timeline{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin-top:22px;
+}
+.timeline .info-card{
+padding:22px;
+}
+.info-card h3,.feature-card h3{margin-bottom:10px}
+.info-card p,.feature-card p{
+color:var(--muted);
+line-height:1.58;
+margin-bottom:0;
+}
+.lookbook{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.look-card{
+position:relative;
+height:440px;
+}
+.look-card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 36%,rgba(0,0,0,.82));
+}
+.look-card .content{
+position:absolute;
+z-index:2;
+left:18px;
+right:18px;
+bottom:18px;
+}
+.cart-layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) 370px;
+gap:22px;
+align-items:start;
+}
+.cart-list{
+display:grid;
+gap:12px;
+}
+.cart-item{
+display:grid;
+grid-template-columns:116px 1fr auto;
+gap:16px;
+padding:12px;
+align-items:center;
+}
+.cart-item img{
+width:116px;
+height:116px;
+object-fit:cover;
+border-radius:18px;
+}
+.cart-info h3{
+margin:0 0 7px;
+}
+.cart-info p{
+margin:0;
+color:var(--muted);
+line-height:1.5;
+}
+.cart-side{
+position:sticky;
+top:102px;
+border:1px solid var(--line);
+border-radius:var(--radius);
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+padding:24px;
+box-shadow:var(--shadow);
+}
+.total-line{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid var(--line);
+color:var(--muted);
+}
+.total-line strong{
+font-size:26px;
+color:var(--text);
+}
+.empty{
+padding:46px;
+text-align:center;
+border:1px dashed var(--line);
+border-radius:var(--radius);
+background:var(--soft);
+color:var(--muted);
+}
+.about-grid,.contact-grid,.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.about-main{
+grid-column:span 2;
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:clamp(24px,4vw,50px);
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+}
+.about-main h2{
+font-size:clamp(34px,5vw,68px);
+line-height:.95;
+letter-spacing:-.055em;
+}
+.about-main p{
+color:var(--muted);
+line-height:1.75;
+font-size:17px;
+}
+.about-visual{
+border:1px solid var(--line);
+border-radius:var(--radius);
+overflow:hidden;
+background:var(--panel);
+}
+.about-visual img{
+height:100%;
+width:100%;
+object-fit:cover;
+}
+.feature-card,.contact-card{
+padding:24px;
+}
+.contact-card form{
+display:grid;
+gap:12px;
+}
+.toast{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:2000;
+display:grid;
+gap:10px;
+}
+.toast-item{
+padding:14px 16px;
+border:1px solid var(--line);
+border-radius:18px;
+background:var(--panel);
+color:var(--text);
+box-shadow:var(--shadow);
+animation:toastIn .3s ease both;
+}
+@keyframes toastIn{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+.reveal{
+opacity:0;
+transform:translateY(22px);
+transition:.55s ease;
+}
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+.small-note{
+color:var(--muted);
+font-size:13px;
+line-height:1.5;
+}
+.inline-icon{
+width:18px;
+height:18px;
+display:inline-block;
+vertical-align:-3px;
+}
+.no-results{
+grid-column:1/-1;
+padding:34px;
+border:1px dashed var(--line);
+border-radius:24px;
+text-align:center;
+color:var(--muted);
+}
+@media (max-width:1050px){
+.nav{display:none}
+.hamburger{display:grid}
+.hero,.detail-layout,.customizer,.collection-hero,.cart-layout,.about-grid,.contact-grid{grid-template-columns:1fr}
+.detail-media,.cart-side{position:static}
+.grid{grid-template-columns:repeat(3,1fr)}
+.about-main{grid-column:auto}
+}
+@media (max-width:760px){
+.topbar{height:70px;padding:0 16px}
+.page{padding:28px 16px 54px}
+.mobile-panel{inset:70px 10px auto 10px}
+.hero h1{font-size:52px}
+.hero-card{min-height:390px}
+.stats,.timeline,.feature-grid{grid-template-columns:1fr}
+.grid,.lookbook{grid-template-columns:repeat(2,1fr);gap:12px}
+.toolbar{grid-template-columns:1fr}
+.filters{width:100%}
+.section-head{display:block}
+.section-head p{margin-top:10px}
+.cart-item{grid-template-columns:90px 1fr;position:relative}
+.cart-item img{width:90px;height:90px}
+.cart-item .cart-controls{grid-column:1/-1;display:flex;justify-content:space-between}
+.custom-preview img{height:420px}
+}
+@media (max-width:500px){
+.brand span{display:none}
+.actions{gap:6px}
+.icon-btn,.cart-btn,.back-btn{height:40px;min-width:40px}
+.grid,.lookbook{grid-template-columns:1fr}
+.mobile-panel{grid-template-columns:1fr}
+.hero-copy{padding:26px}
+.hero h1{font-size:44px}
+.look-card{height:360px}
+.cta-row .btn,.sticky-actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<a href="#accueil" class="brand" data-nav="accueil" aria-label="Retour accueil">
+<div class="logo">DP</div>
+<span>DSPJO</span>
+</a>
+<nav class="nav" aria-label="Navigation principale">
+<button data-nav="accueil" class="active">Accueil</button>
+<button data-nav="boutique">Boutique</button>
+<button data-nav="collection">Collection</button>
+<button data-nav="personnalisation">Personnalisation</button>
+<button data-nav="lookbook">Lookbook</button>
+<button data-nav="apropos">À propos</button>
+<button data-nav="contact">Contact</button>
+</nav>
+<div class="actions">
+<button class="back-btn" id="backBtn" aria-label="Retour">
+<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+</button>
+<button class="icon-btn" id="themeBtn" aria-label="Changer le thème">
+<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+</button>
+<button class="cart-btn" data-nav="panier" aria-label="Voir le panier">
+<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+<button class="icon-btn hamburger" id="menuBtn" aria-label="Ouvrir le menu">
+<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+<button data-nav="accueil" class="active">Accueil</button>
+<button data-nav="boutique">Boutique</button>
+<button data-nav="collection">Collection</button>
+<button data-nav="personnalisation">Personnalisation</button>
+<button data-nav="lookbook">Lookbook</button>
+<button data-nav="panier">Panier</button>
+<button data-nav="apropos">À propos</button>
+<button data-nav="contact">Contact</button>
+</div>
+
+<main>
+<section class="page active" id="page-accueil">
+<div class="container">
+<div class="hero">
+<div class="hero-copy reveal">
+<span class="eyebrow">Marque streetwear congolaise depuis le 20 mars 2025</span>
+<h1><span class="gradient-text">DSPJO</span><br>Streetwear</h1>
+<p class="lead">Une marque jeune, ambitieuse et reconnaissable pour ceux qui avancent avec style. Collections urbaines, accessoires personnalisés et commandes simples via WhatsApp.</p>
+<div class="cta-row">
+<button class="btn accent" data-nav="boutique">Voir la boutique</button>
+<a class="btn secondary" id="homeWhatsapp" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+</div>
+</div>
+<div class="hero-visual reveal">
+<div class="hero-card">
+<img src="https://picsum.photos/seed/dspjo-urban-drop/900/1100" alt="Look streetwear DSPJO">
+<div class="hero-card-content">
+<span class="drop-label">New Fresh Collection</span>
+<h2>De rien je suis parti, j’ai osé</h2>
+<p class="small-note">Une identité forte pour une communauté jeune, moderne et fière de porter une marque locale.</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>305</strong><span>publications</span></div>
+<div class="stat"><strong>4 526</strong><span>followers</span></div>
+<div class="stat"><strong>3 600</strong><span>suivi(e)s</span></div>
+</div>
+</div>
+</div>
+
+<div style="height:44px"></div>
+
+<div class="section-head reveal">
+<h2>Nouvelle sélection</h2>
+<p>T-shirts, hoodies, casquettes, coques, sacs et accessoires pour construire un look streetwear complet.</p>
+</div>
+<div class="grid reveal" id="homeProducts"></div>
+
+<div style="height:44px"></div>
+
+<div class="feature-grid reveal">
+<div class="feature-card">
+<h3>Choix des variantes</h3>
+<p>Choisissez la couleur, la taille ou le modèle avant d’ajouter votre article au panier.</p>
+</div>
+<div class="feature-card">
+<h3>Panier sauvegardé</h3>
+<p>Votre panier reste disponible même après actualisation de la page.</p>
+</div>
+<div class="feature-card">
+<h3>Commande WhatsApp</h3>
+<p>Votre commande est préparée automatiquement dans un message WhatsApp clair.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-boutique">
+<div class="container">
+<div class="section-head reveal">
+<h2>Boutique</h2>
+<p>Explorez les articles DSPJO, filtrez par catégorie et ajoutez vos pièces préférées au panier.</p>
+</div>
+<div class="toolbar reveal">
+<div class="search-box">
+<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="searchInput" type="search" placeholder="Rechercher un produit DSPJO">
+</div>
+<div class="filters" id="categoryFilters"></div>
+</div>
+<div class="grid reveal" id="productGrid"></div>
+</div>
+</section>
+
+<section class="page" id="page-produit">
+<div class="container">
+<div id="productDetail"></div>
+</div>
+</section>
+
+<section class="page" id="page-collection">
+<div class="container">
+<div class="section-head reveal">
+<h2>New Fresh Collection</h2>
+<p>Découvrez les drops DSPJO, les nouveautés et les pièces phares de chaque collection.</p>
+</div>
+<div class="collection-hero reveal">
+<div class="collection-card">
+<img src="https://picsum.photos/seed/dspjo-new-fresh-collection/900/650" alt="Collection streetwear DSPJO">
+<div class="content">
+<span class="drop-label">Drop 2025</span>
+<h2>Première énergie</h2>
+<p class="small-note">Les premières pièces DSPJO : logo, slogan, t-shirts et accessoires reconnaissables.</p>
+</div>
+</div>
+<div class="collection-card">
+<img src="https://picsum.photos/seed/dspjo-collection-2026/900/650" alt="Drop DSPJO 2026">
+<div class="content">
+<span class="drop-label">Drop 2026</span>
+<h2>Ambition urbaine</h2>
+<p class="small-note">Des pièces plus affirmées, plus visuelles et adaptées aux looks complets.</p>
+</div>
+</div>
+</div>
+<div style="height:34px"></div>
+<div class="grid reveal" id="collectionProducts"></div>
+<div class="timeline reveal">
+<div class="info-card">
+<h3>Identité</h3>
+<p>Une marque portée par un message simple : partir de rien, oser et construire son image.</p>
+</div>
+<div class="info-card">
+<h3>Drop</h3>
+<p>Des collections organisées pour découvrir les nouveautés, les drops et les pièces disponibles.</p>
+</div>
+<div class="info-card">
+<h3>Communauté</h3>
+<p>Un style pensé pour les jeunes qui veulent porter une marque locale avec fierté.</p>
+</div>
+</div>
+<div class="cta-row reveal">
+<button class="btn accent" data-nav="boutique">Explorer la boutique</button>
+<button class="btn secondary" data-nav="personnalisation">Personnaliser un article</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-personnalisation">
+<div class="container">
+<div class="section-head reveal">
+<h2>Personnalisation</h2>
+<p>Choisissez votre article, votre couleur et votre taille avant de l’ajouter au panier ou de commander.</p>
+</div>
+<div class="customizer reveal">
+<div class="custom-preview">
+<img id="customImage" src="https://picsum.photos/seed/custom-tshirt-black/900/1100" alt="Prévisualisation produit personnalisé">
+<div class="preview-layer">
+<span class="drop-label">Aperçu de la sélection</span>
+<h2 id="customTitle">T-shirt DSPJO</h2>
+<p class="small-note" id="customSubtitle">Couleur : Noir — Taille : M</p>
+</div>
+</div>
+<div class="custom-controls">
+<div class="field">
+<label for="customType">Type d’article</label>
+<select id="customType"></select>
+</div>
+<div class="field">
+<label for="customColor">Couleur</label>
+<select id="customColor"></select>
+</div>
+<div class="field">
+<label for="customSize">Taille ou modèle</label>
+<select id="customSize"></select>
+</div>
+<div class="field">
+<label for="customQty">Quantité</label>
+<input id="customQty" type="number" min="1" value="1">
+</div>
+<div class="summary-box" id="customSummary"></div>
+<div class="cta-row">
+<button class="btn accent" id="addCustomBtn">Ajouter au panier</button>
+<a class="btn secondary" id="customWhatsapp" href="#" target="_blank" rel="noopener">Commander cette sélection</a>
+</div>
+<p class="small-note">Votre sélection est préparée clairement avant la confirmation sur WhatsApp.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-lookbook">
+<div class="container">
+<div class="section-head reveal">
+<h2>Lookbook</h2>
+<p>Galerie lifestyle autour de l’univers DSPJO, des tenues et de l’ambiance streetwear.</p>
+</div>
+<div class="lookbook reveal" id="lookbookGrid"></div>
+</div>
+</section>
+
+<section class="page" id="page-panier">
+<div class="container">
+<div class="section-head reveal">
+<h2>Panier</h2>
+<p>Récapitulatif de commande prêt à envoyer via WhatsApp.</p>
+</div>
+<div class="cart-layout reveal">
+<div class="cart-list" id="cartList"></div>
+<aside class="cart-side">
+<h3>Résumé</h3>
+<div class="total-line"><span>Articles</span><span id="cartItemsCount">0</span></div>
+<div class="total-line"><span>Sous-total</span><strong id="cartTotal">0$</strong></div>
+<p class="small-note">Le paiement et la disponibilité finale se confirment directement avec DSPJO sur WhatsApp.</p>
+<div class="cta-row">
+<a class="btn accent" id="checkoutWhatsapp" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+<button class="btn secondary" data-nav="boutique">Continuer les achats</button>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-apropos">
+<div class="container">
+<div class="about-grid reveal">
+<div class="about-main">
+<span class="eyebrow">DSPJO, RDC</span>
+<h2>Une marque née de l’audace</h2>
+<p>DSPJO signifie une mentalité : avancer même quand on commence petit, oser se montrer, créer sa place et porter une identité qui parle à une génération ambitieuse.</p>
+<p>La marque se positionne dans un univers streetwear moderne avec des vêtements, casquettes, coques, accessoires et packs pensés pour les jeunes qui veulent un style reconnaissable et local.</p>
+<p>DSPJO organise ses collections, facilite les commandes et propose une expérience e-commerce claire, moderne et professionnelle.</p>
+<div class="cta-row">
+<button class="btn accent" data-nav="collection">Voir la collection</button>
+<button class="btn secondary" data-nav="contact">Contacter DSPJO</button>
+</div>
+</div>
+<div class="about-visual">
+<img src="https://picsum.photos/seed/dspjo-brand-story/780/980" alt="Univers DSPJO">
+</div>
+</div>
+<div style="height:26px"></div>
+<div class="feature-grid reveal">
+<div class="feature-card"><h3>Fierté locale</h3><p>Une marque congolaise avec une vision jeune, moderne et assumée.</p></div>
+<div class="feature-card"><h3>Style complet</h3><p>Des pièces qui peuvent être portées seules ou combinées dans un outfit complet.</p></div>
+<div class="feature-card"><h3>Vente simple</h3><p>Une expérience qui mène naturellement du choix produit vers la commande WhatsApp.</p></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-contact">
+<div class="container">
+<div class="section-head reveal">
+<h2>Contact</h2>
+<p>Pour commander, demander une taille ou confirmer une disponibilité, le contact principal reste WhatsApp.</p>
+</div>
+<div class="contact-grid reveal">
+<div class="contact-card">
+<h3>Commander rapidement</h3>
+<p class="small-note">Envoyez une demande claire avec l’article, la couleur, la taille ou le modèle.</p>
+<div class="cta-row">
+<a class="btn accent" id="contactWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp DSPJO</a>
+<a class="btn secondary" href="https://www.instagram.com/boutique_dspjo_/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</div>
+<div class="contact-card">
+<h3>Localisation</h3>
+<p>RDC</p>
+<p class="small-note">Marque streetwear et accessoires personnalisés. Les modalités de livraison ou retrait sont confirmées au moment de la commande.</p>
+</div>
+<div class="contact-card">
+<h3>Message rapide</h3>
+<form id="contactForm">
+<div class="field">
+<label for="contactName">Nom</label>
+<input id="contactName" type="text" placeholder="Votre nom">
+</div>
+<div class="field">
+<label for="contactMessage">Demande</label>
+<textarea id="contactMessage" placeholder="Exemple : Je veux un hoodie noir taille L"></textarea>
+</div>
+<button class="btn accent" type="submit">Préparer le message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const whatsappNumber = "243000000000";
+const money = value => value + "$";
+const pages = ["accueil","boutique","collection","personnalisation","lookbook","panier","apropos","contact","produit"];
+const categories = ["Tous","T-shirts","Hoodies","Casquettes","Coques","Accessoires"];
+const colorHex = {
+"Noir":"#050505",
+"Blanc":"#f4f1e8",
+"Bleu":"#2156ff",
+"Orange":"#ff7a1a",
+"Beige":"#c8ae86",
+"Rose":"#ff9fc7",
+"Vert":"#1b7f54",
+"Gris":"#777777"
+};
+const products = [
+{
+id:"tshirt-classic",
+name:"T-shirt DSPJO Classic",
+category:"T-shirts",
+price:15,
+badge:"Nouveau",
+description:"T-shirt streetwear sobre avec logo DSPJO, facile à porter au quotidien et parfait pour construire un look simple mais reconnaissable.",
+colors:["Noir","Blanc","Bleu"],
+sizes:["S","M","L","XL"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-tshirt-classic-black/900/1100",
+"Blanc":"https://picsum.photos/seed/dspjo-tshirt-classic-white/900/1100",
+"Bleu":"https://picsum.photos/seed/dspjo-tshirt-classic-blue/900/1100"
+},
+stock:{
+"Noir":{"S":6,"M":9,"L":4,"XL":0},
+"Blanc":{"S":5,"M":7,"L":3,"XL":2},
+"Bleu":{"S":2,"M":5,"L":6,"XL":1}
+}
+},
+{
+id:"tshirt-signature",
+name:"T-shirt DSPJO Signature",
+category:"T-shirts",
+price:18,
+badge:"Best seller",
+description:"Pièce signature avec une présence visuelle plus forte, pensée pour ceux qui veulent afficher clairement l’univers DSPJO.",
+colors:["Noir","Beige","Orange"],
+sizes:["S","M","L","XL"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-signature-black/900/1100",
+"Beige":"https://picsum.photos/seed/dspjo-signature-beige/900/1100",
+"Orange":"https://picsum.photos/seed/dspjo-signature-orange/900/1100"
+},
+stock:{
+"Noir":{"S":3,"M":8,"L":5,"XL":2},
+"Beige":{"S":4,"M":2,"L":0,"XL":1},
+"Orange":{"S":1,"M":4,"L":3,"XL":0}
+}
+},
+{
+id:"hoodie-de-rien",
+name:"Hoodie De Rien Je Suis Parti",
+category:"Hoodies",
+price:35,
+badge:"Drop 2025",
+description:"Hoodie premium inspiré du slogan DSPJO, avec une coupe confortable et une identité forte pour les journées fraîches.",
+colors:["Noir","Bleu","Gris"],
+sizes:["M","L","XL","XXL"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-hoodie-black/900/1100",
+"Bleu":"https://picsum.photos/seed/dspjo-hoodie-blue/900/1100",
+"Gris":"https://picsum.photos/seed/dspjo-hoodie-grey/900/1100"
+},
+stock:{
+"Noir":{"M":5,"L":5,"XL":2,"XXL":1},
+"Bleu":{"M":3,"L":4,"XL":0,"XXL":0},
+"Gris":{"M":2,"L":2,"XL":2,"XXL":1}
+}
+},
+{
+id:"pull-oversize",
+name:"Pull Oversize DSPJO",
+category:"Hoodies",
+price:28,
+badge:"Nouveau",
+description:"Pull oversize avec silhouette urbaine, idéal pour un style plus ample et moderne.",
+colors:["Blanc","Noir","Beige"],
+sizes:["M","L","XL"],
+images:{
+"Blanc":"https://picsum.photos/seed/dspjo-pull-oversize-white/900/1100",
+"Noir":"https://picsum.photos/seed/dspjo-pull-oversize-black/900/1100",
+"Beige":"https://picsum.photos/seed/dspjo-pull-oversize-beige/900/1100"
+},
+stock:{
+"Blanc":{"M":5,"L":4,"XL":2},
+"Noir":{"M":6,"L":3,"XL":1},
+"Beige":{"M":0,"L":2,"XL":2}
+}
+},
+{
+id:"cap-logo",
+name:"Casquette Logo DSPJO",
+category:"Casquettes",
+price:10,
+badge:"Nouveau",
+description:"Casquette taille unique avec logo DSPJO, pensée pour compléter rapidement une tenue streetwear.",
+colors:["Noir","Bleu","Blanc"],
+sizes:["Unique"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-cap-black/900/1100",
+"Bleu":"https://picsum.photos/seed/dspjo-cap-blue/900/1100",
+"Blanc":"https://picsum.photos/seed/dspjo-cap-white/900/1100"
+},
+stock:{
+"Noir":{"Unique":11},
+"Bleu":{"Unique":6},
+"Blanc":{"Unique":0}
+}
+},
+{
+id:"cap-street",
+name:"Casquette Street DSPJO",
+category:"Casquettes",
+price:12,
+badge:"Édition limitée",
+description:"Casquette plus expressive pour les looks urbains, avec une finition visuelle premium.",
+colors:["Orange","Noir","Vert"],
+sizes:["Unique"],
+images:{
+"Orange":"https://picsum.photos/seed/dspjo-street-cap-orange/900/1100",
+"Noir":"https://picsum.photos/seed/dspjo-street-cap-black/900/1100",
+"Vert":"https://picsum.photos/seed/dspjo-street-cap-green/900/1100"
+},
+stock:{
+"Orange":{"Unique":4},
+"Noir":{"Unique":7},
+"Vert":{"Unique":3}
+}
+},
+{
+id:"case-iphone",
+name:"Coque iPhone DSPJO",
+category:"Coques",
+price:8,
+badge:"Nouveau",
+description:"Coque personnalisée avec identité DSPJO, conçue pour transformer le téléphone en accessoire de style.",
+colors:["Blanc","Rose","Noir"],
+sizes:["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15"],
+images:{
+"Blanc":"https://picsum.photos/seed/dspjo-iphone-case-white/900/1100",
+"Rose":"https://picsum.photos/seed/dspjo-iphone-case-pink/900/1100",
+"Noir":"https://picsum.photos/seed/dspjo-iphone-case-black/900/1100"
+},
+stock:{
+"Blanc":{"iPhone 11":3,"iPhone 12":4,"iPhone 13":6,"iPhone 14":2,"iPhone 15":1},
+"Rose":{"iPhone 11":1,"iPhone 12":2,"iPhone 13":3,"iPhone 14":0,"iPhone 15":2},
+"Noir":{"iPhone 11":5,"iPhone 12":5,"iPhone 13":2,"iPhone 14":2,"iPhone 15":1}
+}
+},
+{
+id:"case-samsung",
+name:"Coque Samsung DSPJO",
+category:"Coques",
+price:8,
+badge:"Nouveau",
+description:"Coque Samsung avec logo DSPJO, disponible en plusieurs modèles pour garder une cohérence avec le style de la marque.",
+colors:["Noir","Bleu","Rose"],
+sizes:["Galaxy S21","Galaxy S22","Galaxy S23","Galaxy A54"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-samsung-case-black/900/1100",
+"Bleu":"https://picsum.photos/seed/dspjo-samsung-case-blue/900/1100",
+"Rose":"https://picsum.photos/seed/dspjo-samsung-case-pink/900/1100"
+},
+stock:{
+"Noir":{"Galaxy S21":4,"Galaxy S22":2,"Galaxy S23":3,"Galaxy A54":5},
+"Bleu":{"Galaxy S21":1,"Galaxy S22":0,"Galaxy S23":2,"Galaxy A54":3},
+"Rose":{"Galaxy S21":2,"Galaxy S22":2,"Galaxy S23":0,"Galaxy A54":1}
+}
+},
+{
+id:"sac-dspjo",
+name:"Sac DSPJO",
+category:"Accessoires",
+price:14,
+badge:"Packaging",
+description:"Sac pratique et visuel pour accompagner les achats, renforcer l’expérience client et rendre la marque plus mémorable.",
+colors:["Beige","Noir","Blanc"],
+sizes:["Standard","Large"],
+images:{
+"Beige":"https://picsum.photos/seed/dspjo-bag-beige/900/1100",
+"Noir":"https://picsum.photos/seed/dspjo-bag-black/900/1100",
+"Blanc":"https://picsum.photos/seed/dspjo-bag-white/900/1100"
+},
+stock:{
+"Beige":{"Standard":8,"Large":4},
+"Noir":{"Standard":6,"Large":2},
+"Blanc":{"Standard":0,"Large":3}
+}
+},
+{
+id:"pack-streetwear",
+name:"Pack Streetwear DSPJO",
+category:"Accessoires",
+price:45,
+badge:"Pack complet",
+description:"Pack composé pour offrir une expérience complète : pièce principale, casquette et accessoire assorti selon disponibilité.",
+colors:["Noir","Bleu","Beige"],
+sizes:["Pack S","Pack M","Pack L","Pack XL"],
+images:{
+"Noir":"https://picsum.photos/seed/dspjo-streetwear-pack-black/900/1100",
+"Bleu":"https://picsum.photos/seed/dspjo-streetwear-pack-blue/900/1100",
+"Beige":"https://picsum.photos/seed/dspjo-streetwear-pack-beige/900/1100"
+},
+stock:{
+"Noir":{"Pack S":2,"Pack M":2,"Pack L":1,"Pack XL":0},
+"Bleu":{"Pack S":1,"Pack M":3,"Pack L":1,"Pack XL":1},
+"Beige":{"Pack S":0,"Pack M":1,"Pack L":2,"Pack XL":1}
+}
+}
+];
+const lookbookItems = [
+["https://picsum.photos/seed/dspjo-lifestyle-night/900/1100","Night street","Hoodie, casquette et posture urbaine."],
+["https://picsum.photos/seed/dspjo-lifestyle-campus/900/1100","Campus fit","Look jeune, simple et facile à porter."],
+["https://picsum.photos/seed/dspjo-lifestyle-drop/900/1100","Drop energy","Tenue complète avec identité de marque."],
+["https://picsum.photos/seed/dspjo-lifestyle-phonecase/900/1100","Accessoires","Coque et détails qui complètent le style."],
+["https://picsum.photos/seed/dspjo-lifestyle-packaging/900/1100","Packaging","Une expérience visuelle même après l’achat."],
+["https://picsum.photos/seed/dspjo-lifestyle-urban/900/1100","Urban pride","Style local, moderne et assumé."]
+];
+let currentPage = "accueil";
+let filter = "Tous";
+let selectedProductId = products[0].id;
+let detailState = {};
+let cart = JSON.parse(localStorage.getItem("dspjoCart") || "[]");
+
+function qs(selector){return document.querySelector(selector)}
+function qsa(selector){return [...document.querySelectorAll(selector)]}
+function encodeMessage(message){return "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message)}
+function productById(id){return products.find(p => p.id === id)}
+function variantStock(product,color,size){return product.stock[color] && product.stock[color][size] !== undefined ? product.stock[color][size] : 0}
+function firstAvailable(product){
+for(const color of product.colors){
+for(const size of product.sizes){
+if(variantStock(product,color,size) > 0){
+return {color,size}
+}
+}
+}
+return {color:product.colors[0],size:product.sizes[0]}
+}
+function toast(message){
+const box = qs("#toast");
+const item = document.createElement("div");
+item.className = "toast-item";
+item.textContent = message;
+box.appendChild(item);
+setTimeout(()=>{item.style.opacity="0";item.style.transform="translateY(12px)"},2600);
+setTimeout(()=>item.remove(),3100);
+}
+function saveCart(){
+localStorage.setItem("dspjoCart",JSON.stringify(cart));
+updateCartCount();
+renderCart();
+}
+function updateCartCount(){
+const count = cart.reduce((sum,item)=>sum + item.qty,0);
+qsa("#cartCount").forEach(el=>el.textContent=count);
+}
+function setActiveNav(page){
+qsa("[data-nav]").forEach(btn=>{
+const isActive = btn.dataset.nav === page;
+btn.classList.toggle("active",isActive);
+});
+}
+function showPage(page, push = true){
+if(!pages.includes(page)) page = "accueil";
+qsa(".page").forEach(p=>p.classList.remove("active"));
+const el = qs("#page-" + page);
+if(el) el.classList.add("active");
+currentPage = page;
+setActiveNav(page === "produit" ? "boutique" : page);
+qs("#mobilePanel").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
+if(push && location.hash !== "#" + page){
+history.pushState({page}, "", "#" + page);
+}
+observeReveals();
+if(page === "panier") renderCart();
+}
+function goProduct(id){
+selectedProductId = id;
+renderProductDetail(id);
+showPage("produit");
+}
+function card(product){
+const variant = firstAvailable(product);
+return `
+<article class="product-card">
+<div class="product-media">
+<img src="${product.images[variant.color]}" alt="${product.name}">
+${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+</div>
+<div class="product-body">
+<h3>${product.name}</h3>
+<div class="meta"><span>${product.category}</span><span class="price">${money(product.price)}</span></div>
+<div class="card-actions">
+<button class="mini-btn" onclick="goProduct('${product.id}')">Voir le produit</button>
+<button class="mini-btn" aria-label="Ajouter au panier" onclick="quickAdd('${product.id}')">+</button>
+</div>
+</div>
+</article>
+`;
+}
+function renderHome(){
+qs("#homeProducts").innerHTML = products.slice(0,4).map(card).join("");
+}
+function renderFilters(){
+qs("#categoryFilters").innerHTML = categories.map(cat=>`<button class="filter-btn ${filter === cat ? "active" : ""}" data-filter="${cat}">${cat}</button>`).join("");
+qsa("[data-filter]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+filter = btn.dataset.filter;
+renderShop();
+});
+});
+}
+function renderShop(){
+renderFilters();
+const term = qs("#searchInput") ? qs("#searchInput").value.trim().toLowerCase() : "";
+const list = products.filter(p=>{
+const byCat = filter === "Tous" || p.category === filter;
+const bySearch = !term || p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term) || p.description.toLowerCase().includes(term);
+return byCat && bySearch;
+});
+qs("#productGrid").innerHTML = list.length ? list.map(card).join("") : `<div class="no-results">Aucun produit trouvé pour cette recherche.</div>`;
+}
+function renderCollection(){
+const featured = products.filter(p => ["Nouveau","Drop 2025","Pack complet"].includes(p.badge)).slice(0,4);
+qs("#collectionProducts").innerHTML = featured.map(card).join("");
+}
+function renderLookbook(){
+qs("#lookbookGrid").innerHTML = lookbookItems.map(item=>`
+<article class="look-card">
+<img src="${item[0]}" alt="${item[1]}">
+<div class="content">
+<span class="drop-label">${item[1]}</span>
+<h3>${item[2]}</h3>
+</div>
+</article>
+`).join("");
+}
+function renderProductDetail(id){
+const product = productById(id);
+if(!product) return;
+const initial = firstAvailable(product);
+detailState = {color:initial.color,size:initial.size,qty:1};
+qs("#productDetail").innerHTML = `
+<div class="detail-layout reveal visible">
+<div class="detail-media">
+<img id="detailImage" src="${product.images[detailState.color]}" alt="${product.name}">
+</div>
+<div class="detail-panel">
+<span class="eyebrow">${product.category}</span>
+<h2>${product.name}</h2>
+<p class="detail-desc">${product.description}</p>
+<div class="meta"><span>Prix</span><span class="price">${money(product.price)}</span></div>
+<div class="choice-group">
+<div class="choice-top"><span>Couleur</span><span id="selectedColor">${detailState.color}</span></div>
+<div class="options" id="detailColors"></div>
+</div>
+<div class="choice-group">
+<div class="choice-top"><span>${product.category === "Coques" ? "Modèle" : "Taille"}</span><span id="selectedSize">${detailState.size}</span></div>
+<div class="options" id="detailSizes"></div>
+</div>
+<div class="choice-group">
+<div class="choice-top"><span>Disponibilité</span><span class="stock" id="detailStock"></span></div>
+</div>
+<div class="choice-group">
+<div class="choice-top"><span>Quantité</span><span>Choisir selon disponibilité</span></div>
+<div class="quantity">
+<button id="minusQty">−</button>
+<input id="detailQty" type="number" min="1" value="1">
+<button id="plusQty">+</button>
+</div>
+</div>
+<div class="sticky-actions">
+<button class="btn accent" id="detailAdd">Ajouter au panier</button>
+<a class="btn secondary" id="detailWhatsapp" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+<button class="btn secondary" data-nav="boutique">Retour boutique</button>
+</div>
+<p class="small-note">La disponibilité finale se confirme directement sur WhatsApp avant toute commande.</p>
+</div>
+</div>
+`;
+bindNavs();
+renderDetailOptions(product);
+}
+function renderDetailOptions(product){
+qs("#detailColors").innerHTML = product.colors.map(color=>`<button class="option color-option ${detailState.color === color ? "active" : ""}" title="${color}" data-color="${color}" style="background:${colorHex[color] || "#999"};${color === "Blanc" ? "border-color:#d8d1c5" : ""}"></button>`).join("");
+qs("#detailSizes").innerHTML = product.sizes.map(size=>`<button class="option ${detailState.size === size ? "active" : ""}" data-size="${size}">${size}</button>`).join("");
+qsa("[data-color]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+detailState.color = btn.dataset.color;
+if(variantStock(product,detailState.color,detailState.size) === 0){
+const availableSize = product.sizes.find(s=>variantStock(product,detailState.color,s) > 0);
+if(availableSize) detailState.size = availableSize;
+}
+updateDetail(product);
+});
+});
+qsa("[data-size]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+detailState.size = btn.dataset.size;
+updateDetail(product);
+});
+});
+qs("#minusQty").onclick = ()=>{detailState.qty = Math.max(1,detailState.qty - 1); updateDetail(product)};
+qs("#plusQty").onclick = ()=>{detailState.qty += 1; updateDetail(product)};
+qs("#detailQty").addEventListener("input",e=>{
+detailState.qty = Math.max(1,parseInt(e.target.value || "1",10));
+updateDetail(product);
+});
+qs("#detailAdd").onclick = ()=>addToCart(product.id, detailState.color, detailState.size, detailState.qty);
+updateDetail(product);
+}
+function updateDetail(product){
+const stock = variantStock(product,detailState.color,detailState.size);
+detailState.qty = Math.min(Math.max(1,detailState.qty), Math.max(stock,1));
+qs("#detailImage").src = product.images[detailState.color];
+qs("#selectedColor").textContent = detailState.color;
+qs("#selectedSize").textContent = detailState.size;
+qs("#detailQty").value = detailState.qty;
+qs("#detailStock").textContent = stock > 0 ? stock + " disponible(s)" : "Rupture";
+qs("#detailStock").classList.toggle("out", stock <= 0);
+qsa("[data-color]").forEach(btn=>btn.classList.toggle("active",btn.dataset.color === detailState.color));
+qsa("[data-size]").forEach(btn=>btn.classList.toggle("active",btn.dataset.size === detailState.size));
+const disabled = stock <= 0;
+qs("#detailAdd").disabled = disabled;
+qs("#detailAdd").textContent = disabled ? "Rupture" : "Ajouter au panier";
+const msg = `Bonjour DSPJO, je souhaite commander :\n${product.name} — Couleur : ${detailState.color} — ${product.category === "Coques" ? "Modèle" : "Taille"} : ${detailState.size} — Quantité : ${detailState.qty} — Prix : ${money(product.price * detailState.qty)}\n\nVeuillez me confirmer la disponibilité.`;
+qs("#detailWhatsapp").href = encodeMessage(msg);
+}
+function quickAdd(id){
+const product = productById(id);
+const variant = firstAvailable(product);
+addToCart(id, variant.color, variant.size, 1);
+}
+function addToCart(id,color,size,qty){
+const product = productById(id);
+const stock = variantStock(product,color,size);
+if(stock <= 0){
+toast("Cette variante est en rupture.");
+return;
+}
+qty = Math.min(qty,stock);
+const key = id + "|" + color + "|" + size;
+const existing = cart.find(item => item.key === key);
+if(existing){
+existing.qty = Math.min(existing.qty + qty,stock);
+}else{
+cart.push({key,id,color,size,qty,price:product.price,name:product.name,category:product.category,image:product.images[color]});
+}
+saveCart();
+toast(product.name + " ajouté au panier.");
+}
+function renderCart(){
+const list = qs("#cartList");
+if(!list) return;
+if(cart.length === 0){
+list.innerHTML = `<div class="empty"><h3>Votre panier est vide</h3><p>Ajoutez un produit DSPJO depuis la boutique pour préparer la commande.</p><button class="btn accent" data-nav="boutique">Voir la boutique</button></div>`;
+bindNavs();
+}else{
+list.innerHTML = cart.map(item=>`
+<div class="cart-item">
+<img src="${item.image}" alt="${item.name}">
+<div class="cart-info">
+<h3>${item.name}</h3>
+<p>Couleur : ${item.color}<br>${item.category === "Coques" ? "Modèle" : "Taille"} : ${item.size}<br>Prix unitaire : ${money(item.price)}</p>
+</div>
+<div class="cart-controls">
+<div class="quantity">
+<button onclick="changeQty('${item.key}',-1)">−</button>
+<input value="${item.qty}" readonly>
+<button onclick="changeQty('${item.key}',1)">+</button>
+</div>
+<button class="mini-btn" onclick="removeCartItem('${item.key}')">Supprimer</button>
+</div>
+</div>
+`).join("");
+}
+const count = cart.reduce((sum,item)=>sum + item.qty,0);
+const total = cart.reduce((sum,item)=>sum + item.qty * item.price,0);
+qs("#cartItemsCount").textContent = count;
+qs("#cartTotal").textContent = money(total);
+const checkout = qs("#checkoutWhatsapp");
+if(checkout){
+checkout.href = encodeMessage(cartMessage());
+checkout.classList.toggle("disabled",cart.length === 0);
+}
+}
+function changeQty(key,delta){
+const item = cart.find(i=>i.key === key);
+if(!item) return;
+const product = productById(item.id);
+const stock = variantStock(product,item.color,item.size);
+item.qty = Math.max(1,Math.min(stock,item.qty + delta));
+saveCart();
+}
+function removeCartItem(key){
+cart = cart.filter(item => item.key !== key);
+saveCart();
+toast("Produit retiré du panier.");
+}
+function cartMessage(){
+if(cart.length === 0) return "Bonjour DSPJO, je souhaite avoir plus d’informations sur vos produits.";
+let lines = cart.map((item,index)=>`${index + 1}. ${item.name} — Couleur : ${item.color} — ${item.category === "Coques" ? "Modèle" : "Taille"} : ${item.size} — Quantité : ${item.qty} — Prix : ${money(item.price * item.qty)}`);
+const total = cart.reduce((sum,item)=>sum + item.qty * item.price,0);
+return `Bonjour DSPJO, je souhaite commander :\n${lines.join("\n")}\n\nTotal : ${money(total)}\n\nVeuillez me confirmer la disponibilité.`;
+}
+function setupCustomizer(){
+const customData = {
+"T-shirt DSPJO":{price:16,colors:["Noir","Blanc","Bleu"],sizes:["S","M","L","XL"],base:"custom-tshirt"},
+"Hoodie DSPJO":{price:35,colors:["Noir","Bleu","Gris"],sizes:["M","L","XL"],base:"custom-hoodie"},
+"Casquette DSPJO":{price:10,colors:["Noir","Blanc","Orange"],sizes:["Unique"],base:"custom-cap"},
+"Coque DSPJO":{price:8,colors:["Noir","Rose","Blanc"],sizes:["iPhone 13","iPhone 14","Galaxy S21","Galaxy A54"],base:"custom-case"},
+"Sac DSPJO":{price:14,colors:["Beige","Noir","Blanc"],sizes:["Standard","Large"],base:"custom-bag"}
+};
+const type = qs("#customType"), color = qs("#customColor"), size = qs("#customSize"), qty = qs("#customQty");
+type.innerHTML = Object.keys(customData).map(k=>`<option value="${k}">${k}</option>`).join("");
+function refreshColors(){
+const item = customData[type.value];
+color.innerHTML = item.colors.map(c=>`<option value="${c}">${c}</option>`).join("");
+size.innerHTML = item.sizes.map(s=>`<option value="${s}">${s}</option>`).join("");
+refreshCustom();
+}
+function refreshCustom(){
+const item = customData[type.value];
+const quantity = Math.max(1,parseInt(qty.value || "1",10));
+const seed = `${item.base}-${color.value.toLowerCase()}-${String(size.value).toLowerCase().replace(/\s+/g,"-")}`;
+qs("#customImage").src = `https://picsum.photos/seed/${seed}/900/1100`;
+qs("#customTitle").textContent = type.value;
+qs("#customSubtitle").textContent = `Couleur : ${color.value} — ${type.value.includes("Coque") ? "Modèle" : "Taille"} : ${size.value}`;
+qs("#customSummary").innerHTML = `
+<div><span>Article</span><strong>${type.value}</strong></div>
+<div><span>Couleur</span><strong>${color.value}</strong></div>
+<div><span>${type.value.includes("Coque") ? "Modèle" : "Taille"}</span><strong>${size.value}</strong></div>
+<div><span>Quantité</span><strong>${quantity}</strong></div>
+<div><span>Total estimé</span><strong>${money(item.price * quantity)}</strong></div>
+`;
+const msg = `Bonjour DSPJO, je souhaite personnaliser :\n${type.value} — Couleur : ${color.value} — ${type.value.includes("Coque") ? "Modèle" : "Taille"} : ${size.value} — Quantité : ${quantity} — Prix estimé : ${money(item.price * quantity)}\n\nVeuillez me confirmer la disponibilité et les options possibles.`;
+qs("#customWhatsapp").href = encodeMessage(msg);
+}
+type.addEventListener("change",refreshColors);
+color.addEventListener("change",refreshCustom);
+size.addEventListener("change",refreshCustom);
+qty.addEventListener("input",refreshCustom);
+qs("#addCustomBtn").addEventListener("click",()=>{
+const item = customData[type.value];
+const id = "custom-" + Date.now();
+const quantity = Math.max(1,parseInt(qty.value || "1",10));
+const seed = `${item.base}-${color.value.toLowerCase()}-${String(size.value).toLowerCase().replace(/\s+/g,"-")}`;
+cart.push({key:id,id,name:type.value + " personnalisé",category:type.value.includes("Coque") ? "Coques" : "Accessoires",color:color.value,size:size.value,qty:quantity,price:item.price,image:`https://picsum.photos/seed/${seed}/900/1100`});
+saveCart();
+toast("Sélection personnalisée ajoutée au panier.");
+});
+refreshColors();
+}
+function bindNavs(){
+qsa("[data-nav]").forEach(btn=>{
+btn.onclick = e => {
+e.preventDefault();
+showPage(btn.dataset.nav);
+};
+});
+}
+function setupContact(){
+const defaultMsg = "Bonjour DSPJO, je souhaite avoir plus d’informations sur vos produits et vos disponibilités.";
+["homeWhatsapp","contactWhatsapp"].forEach(id=>{
+const el = qs("#" + id);
+if(el) el.href = encodeMessage(defaultMsg);
+});
+qs("#contactForm").addEventListener("submit",e=>{
+e.preventDefault();
+const name = qs("#contactName").value.trim() || "Client";
+const message = qs("#contactMessage").value.trim() || "Je souhaite avoir plus d’informations sur vos produits.";
+window.open(encodeMessage(`Bonjour DSPJO, je m’appelle ${name}.\n${message}`),"_blank");
+});
+}
+function setupTheme(){
+const saved = localStorage.getItem("dspjoTheme");
+if(saved === "light") document.body.classList.add("light");
+qs("#themeBtn").addEventListener("click",()=>{
+document.body.classList.toggle("light");
+localStorage.setItem("dspjoTheme",document.body.classList.contains("light") ? "light" : "dark");
+});
+}
+function observeReveals(){
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting) entry.target.classList.add("visible");
+});
+},{threshold:.12});
+qsa(".reveal").forEach(el=>observer.observe(el));
+}
+function init(){
+renderHome();
+renderShop();
+renderCollection();
+renderLookbook();
+setupCustomizer();
+setupContact();
+setupTheme();
+bindNavs();
+updateCartCount();
+renderCart();
+qs("#searchInput").addEventListener("input",renderShop);
+qs("#menuBtn").addEventListener("click",()=>qs("#mobilePanel").classList.toggle("open"));
+qs("#backBtn").addEventListener("click",()=>{
+if(currentPage === "accueil"){showPage("boutique")}
+else history.length > 1 ? history.back() : showPage("accueil");
+});
+window.addEventListener("popstate",()=>{
+const page = location.hash.replace("#","") || "accueil";
+showPage(page,false);
+});
+const start = location.hash.replace("#","") || "accueil";
+showPage(start,false);
+observeReveals();
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
